@@ -8,16 +8,22 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
       @media print {
         .no-print { display: none !important; }
         body { margin: 0; padding: 0; background: white; }
         .print-page { 
           width: 210mm;
-          min-height: 297mm;
-          padding: 5mm;
-          margin: 0;
+          height: 297mm;
+          padding: 8mm;
+          margin: 0 auto;
           border: none !important;
           box-shadow: none !important;
+          page-break-after: always;
+          overflow: hidden; /* Strict A4 constraint */
         }
       }
       .font-arabic { font-family: 'Cairo', 'Amiri', serif; }
@@ -39,7 +45,6 @@
       .grid-item {
         border-right: 1px solid black;
         border-bottom: 1px solid black;
-        font-size: 10px;
       }
 
       .table-border-all td, .table-border-all th {

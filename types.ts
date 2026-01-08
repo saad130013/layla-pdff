@@ -1,5 +1,6 @@
 
 export type RiskLevel = 'MID' | 'HIGH' | 'PUBLIC';
+export type AppTheme = 'standard' | 'clinical' | 'warning' | 'modern';
 
 export interface ChecklistItem {
   id: number;
