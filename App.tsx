@@ -50,23 +50,42 @@ const App: React.FC = () => {
   };
 
   const handleDownloadWord = () => {
-    const content = document.getElementById('report-content')?.innerHTML;
+    const content = document.getElementById('report-content');
     if (!content) return;
 
-    const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' "+
-            "xmlns:w='urn:schemas-microsoft-com:office:word' "+
-            "xmlns='http://www.w3.org/TR/REC-html40'>"+
-            "<head><meta charset='utf-8'><title>Export HTML to Word</title><style>table { border-collapse: collapse; } td, th { border: 1px solid black; }</style></head><body>";
-    const footer = "</body></html>";
-    const sourceHTML = header + content + footer;
-    
-    const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML);
-    const fileDownload = document.createElement("a");
-    document.body.appendChild(fileDownload);
-    fileDownload.href = source;
-    fileDownload.download = `Audit_Report_${riskLevel}_${theme}.doc`;
-    fileDownload.click();
-    document.body.removeChild(fileDownload);
+    // Word specific headers to ensure it opens as A4 and preserves table layout
+    const header = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head>
+        <meta charset='utf-8'>
+        <style>
+          @page Section1 {size:595.3pt 841.9pt; margin:0.5in 0.5in 0.5in 0.5in; mso-header-margin:35.4pt; mso-footer-margin:35.4pt; mso-paper-source:0;}
+          div.Section1 {page:Section1;}
+          table { border-collapse: collapse; width: 100%; font-family: 'Arial Unicode MS', sans-serif; }
+          td, th { border: 1px solid black; padding: 4px; font-size: 9pt; vertical-align: top; }
+          .bg-header { background-color: #1e293b !important; color: #ffffff !important; }
+          .bg-sub { background-color: #f3f4f6 !important; }
+          .text-center { text-align: center; }
+          .font-bold { font-weight: bold; }
+        </style>
+      </head>
+      <body>
+        <div class="Section1">
+          ${content.innerHTML}
+        </div>
+      </body>
+      </html>
+    `;
+
+    const blob = new Blob(['\ufeff', header], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `Audit_Report_${riskLevel}_${new Date().toISOString().split('T')[0]}.doc`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const handleReset = () => {
@@ -77,7 +96,6 @@ const App: React.FC = () => {
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-slate-50">
-      {/* Sidebar */}
       <aside className="no-print w-full md:w-72 bg-slate-900 text-white p-6 flex flex-col shadow-2xl z-10 overflow-y-auto max-h-screen">
         <div className="flex items-center gap-3 mb-8">
           <div className="bg-blue-600 p-2 rounded-lg">
@@ -90,7 +108,6 @@ const App: React.FC = () => {
         </div>
 
         <nav className="flex-1 space-y-6">
-          {/* Risk Level */}
           <div>
             <label className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-3 block">1. Risk Level</label>
             <div className="grid grid-cols-1 gap-1.5">
@@ -109,7 +126,6 @@ const App: React.FC = () => {
             </div>
           </div>
 
-          {/* Visual Style Selector */}
           <div>
             <label className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-3 block">2. Visual Style</label>
             <div className="grid grid-cols-2 gap-2">
@@ -131,7 +147,6 @@ const App: React.FC = () => {
             </div>
           </div>
 
-          {/* Editing Controls */}
           <div>
             <label className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-3 block">3. Customization</label>
             <button 
@@ -143,7 +158,6 @@ const App: React.FC = () => {
             </button>
           </div>
 
-          {/* Export Actions */}
           <div className="pt-4 border-t border-slate-800">
             <label className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-3 block">4. Output</label>
             <div className="space-y-2">
@@ -164,25 +178,18 @@ const App: React.FC = () => {
         </nav>
 
         <div className="mt-auto pt-6 text-[9px] text-slate-500 text-center border-t border-slate-800">
-          SYSTEM VERSION 2.0.4<br />
+          SYSTEM VERSION 2.1.0<br />
           &copy; 2025 ALL RIGHTS RESERVED
         </div>
       </aside>
 
-      {/* Main Content */}
       <main className="flex-1 overflow-y-auto p-4 md:p-8 flex justify-center items-start bg-slate-100">
         <div className="w-full max-w-[210mm] no-print">
            <div className="bg-white p-3 rounded-t-2xl border-b border-gray-100 flex justify-between items-center shadow-sm">
               <div className="flex items-center gap-3">
                  <div className="flex bg-slate-100 p-1 rounded-xl">
-                   <button 
-                    onClick={() => setViewMode('edit')}
-                    className={`px-4 py-1.5 text-xs rounded-lg transition-all ${viewMode === 'edit' ? 'bg-white shadow-sm text-blue-600 font-bold' : 'text-gray-500 hover:text-gray-700'}`}
-                   >Fill Form</button>
-                   <button 
-                    onClick={() => setViewMode('preview')}
-                    className={`px-4 py-1.5 text-xs rounded-lg transition-all ${viewMode === 'preview' ? 'bg-white shadow-sm text-blue-600 font-bold' : 'text-gray-500 hover:text-gray-700'}`}
-                   >Preview Mode</button>
+                   <button onClick={() => setViewMode('edit')} className={`px-4 py-1.5 text-xs rounded-lg transition-all ${viewMode === 'edit' ? 'bg-white shadow-sm text-blue-600 font-bold' : 'text-gray-500 hover:text-gray-700'}`}>Fill Form</button>
+                   <button onClick={() => setViewMode('preview')} className={`px-4 py-1.5 text-xs rounded-lg transition-all ${viewMode === 'preview' ? 'bg-white shadow-sm text-blue-600 font-bold' : 'text-gray-500 hover:text-gray-700'}`}>Preview Mode</button>
                  </div>
               </div>
               <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
@@ -203,16 +210,8 @@ const App: React.FC = () => {
            </div>
         </div>
 
-        {/* Printer Friendly Rendering (Hidden normally) */}
         <div className="hidden print:block">
-           <ReportForm 
-              template={activeTemplate} 
-              formData={formData} 
-              updateFormData={updateFormData}
-              isReadOnly={true}
-              isEditingTemplate={false}
-              theme={theme}
-           />
+           <ReportForm template={activeTemplate} formData={formData} updateFormData={updateFormData} isReadOnly={true} isEditingTemplate={false} theme={theme} />
         </div>
       </main>
     </div>
