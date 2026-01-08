@@ -1,0 +1,5 @@
+{
+  "name": "AuditReport-Gen",
+  "description": "A professional inspection and audit report generator for Saudi National Guard Health Affairs, supporting Mid-risk, High-risk, and Public areas with PDF export and bilingual support.",
+  "requestFramePermissions": []
+}

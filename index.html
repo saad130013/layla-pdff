@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Report Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      @media print {
+        .no-print { display: none; }
+        body { margin: 0; padding: 0; }
+        .print-page { 
+          width: 210mm;
+          min-height: 297mm;
+          padding: 10mm;
+          margin: 0 auto;
+          box-shadow: none;
+        }
+      }
+      .font-arabic { font-family: 'Cairo', 'Amiri', serif; }
+      .font-english { font-family: 'Inter', sans-serif; }
+      
+      /* Checklist Styling */
+      input[type="checkbox"] {
+        accent-color: #1e293b;
+        width: 1rem;
+        height: 1rem;
+      }
+      
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        border-top: 1px solid black;
+        border-left: 1px solid black;
+      }
+      
+      .grid-item {
+        border-right: 1px solid black;
+        border-bottom: 1px solid black;
+        padding: 4px 8px;
+        font-size: 10px;
+      }
+
+      .table-border-all td, .table-border-all th {
+        border: 1px solid black;
+        padding: 4px;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-100 min-h-screen">
+    <div id="root"></div>
+  </body>
+</html>
