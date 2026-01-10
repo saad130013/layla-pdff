@@ -114,7 +114,7 @@ const ReportForm: React.FC<Props> = ({
       fontFamily: "'Cairo', 'Inter', 'Segoe UI', sans-serif"
     }}>
       
-      {/* HEADER */}
+      {/* HEADER - ULTRA COMPACT */}
       <table style={{ width: '100%', marginBottom: '4px', borderCollapse: 'collapse' }}>
         <tr>
           <td style={{ width: '30%', fontSize: '7pt', fontWeight: '900', color: '#000', verticalAlign: 'top', lineHeight: '1.1' }}>
@@ -237,7 +237,7 @@ const ReportForm: React.FC<Props> = ({
         </tbody>
       </table>
 
-      {/* NEW UPDATED OBSERVATIONS SECTION - MATCHING IMAGE */}
+      {/* UPDATED OBSERVATIONS SECTION - MATCHING IMAGE */}
       <table style={{ width: '100%', borderCollapse: 'collapse', border: `1px solid ${ts.border}`, borderTop: 'none', marginTop: '4px' }}>
         <tr style={{ backgroundColor: '#f1f5f9', borderBottom: `1px solid ${ts.border}` }}>
           <td style={{ width: '33.33%', textAlign: 'center', padding: '2px', fontWeight: '800', fontSize: '8pt', borderRight: `1px solid ${ts.border}`, letterSpacing: '0.5px' }}>
@@ -250,7 +250,7 @@ const ReportForm: React.FC<Props> = ({
         </tr>
         <tr>
           {/* COMMENTS CELL */}
-          <td style={{ width: '33.33%', height: '60px', verticalAlign: 'top', borderRight: `1px solid ${ts.border}`, padding: '4px 8px' }}>
+          <td style={{ width: '33.33%', height: '58px', verticalAlign: 'top', borderRight: `1px solid ${ts.border}`, padding: '4px 8px' }}>
             <div style={{ fontSize: '8pt', color: '#000', fontWeight: '600', lineHeight: '1.2' }}>
               {formData.inspectorComment || '...'}
             </div>
@@ -261,7 +261,7 @@ const ReportForm: React.FC<Props> = ({
              {[1, 2, 3, 4].map((num) => (
                <div key={num} style={{ display: 'flex', alignItems: 'flex-end', marginBottom: '2px' }}>
                  <span style={{ fontSize: '7.5pt', color: '#94a3b8', marginRight: '4px', fontWeight: '700' }}>{num}.</span>
-                 <div style={{ flex: 1, borderBottom: '1px dotted #cbd5e1', height: '12px', fontSize: '7.5pt', fontWeight: '700', paddingLeft: '4px' }}>
+                 <div style={{ flex: 1, borderBottom: '1px dotted #cbd5e1', height: '11px', fontSize: '7.5pt', fontWeight: '700', paddingLeft: '4px' }}>
                    {formData.unavailableTools[num-1] || ''}
                  </div>
                </div>
@@ -269,25 +269,25 @@ const ReportForm: React.FC<Props> = ({
           </td>
 
           {/* AVAIL/NA AND SUPERVISOR CELL */}
-          <td style={{ width: '33.33%', verticalAlign: 'top', padding: '4px 10px' }}>
-             <div style={{ display: 'flex', gap: '15px', marginBottom: '8px', alignItems: 'center' }}>
+          <td style={{ width: '33.33%', verticalAlign: 'top', padding: '3px 10px' }}>
+             <div style={{ display: 'flex', gap: '15px', marginBottom: '6px', alignItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                   <div style={{ width: '14px', height: '14px', border: '1.5px solid #000', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      {formData.supervisorAvailable === true && <div style={{ width: '8px', height: '8px', backgroundColor: '#000', borderRadius: '50%' }} />}
+                   <div style={{ width: '13px', height: '13px', border: '1.5px solid #000', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      {formData.supervisorAvailable === true && <div style={{ width: '7px', height: '7px', backgroundColor: '#000', borderRadius: '50%' }} />}
                    </div>
-                   <span style={{ fontSize: '8pt', fontWeight: '800', color: '#000' }}>AVAIL</span>
+                   <span style={{ fontSize: '7.5pt', fontWeight: '800', color: '#000' }}>AVAIL</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                   <div style={{ width: '14px', height: '14px', border: '1.5px solid #000', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      {formData.supervisorAvailable === false && <div style={{ width: '8px', height: '8px', backgroundColor: '#000', borderRadius: '50%' }} />}
+                   <div style={{ width: '13px', height: '13px', border: '1.5px solid #000', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      {formData.supervisorAvailable === false && <div style={{ width: '7px', height: '7px', backgroundColor: '#000', borderRadius: '50%' }} />}
                    </div>
-                   <span style={{ fontSize: '8pt', fontWeight: '800', color: '#000' }}>N/A</span>
+                   <span style={{ fontSize: '7.5pt', fontWeight: '800', color: '#000' }}>N/A</span>
                 </div>
              </div>
 
-             <div style={{ marginTop: '5px' }}>
-                <span style={{ fontSize: '7.5pt', fontWeight: '800', color: '#94a3b8', display: 'block' }}>Supervisor Name</span>
-                <div style={{ borderBottom: '1px dotted #cbd5e1', width: '100%', height: '14px', fontSize: '8pt', fontWeight: '700', color: '#000' }}>
+             <div style={{ marginTop: '3px' }}>
+                <span style={{ fontSize: '7.2pt', fontWeight: '800', color: '#94a3b8', display: 'block' }}>Supervisor Name</span>
+                <div style={{ borderBottom: '1px dotted #cbd5e1', width: '100%', height: '13px', fontSize: '8pt', fontWeight: '700', color: '#000' }}>
                    {formData.supervisorName || ''}
                 </div>
              </div>
@@ -295,15 +295,8 @@ const ReportForm: React.FC<Props> = ({
         </tr>
       </table>
 
-      {/* SUMMARY TABLE */}
+      {/* SUMMARY TABLE - ULTRA COMPRESSED & EXPANDED (HEADERS REMOVED) */}
       <table style={{ width: '100%', borderCollapse: 'collapse', border: `1px solid ${ts.border}`, marginTop: '4px' }} dir="rtl">
-        <tr style={{ backgroundColor: ts.primary, color: ts.text }}>
-          {[1, 2, 3].map(i => (
-            <td key={i} colSpan={3} style={{ textAlign: 'center', fontSize: '7.8pt', fontWeight: '900', border: `1px solid ${ts.text}`, padding: '1px 0' }}>
-              الدرجات التفصيلية (المجموعة {i})
-            </td>
-          ))}
-        </tr>
         <tr>
           {tableColumns.map((col, colIdx) => (
             <td key={colIdx} style={{ padding: 0, verticalAlign: 'top', border: `1px solid ${ts.border}` }}>
